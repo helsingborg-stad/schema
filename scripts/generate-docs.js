@@ -10,7 +10,7 @@ const graph = schema['@graph'] || [];
 const template = fs.readFileSync(templatePath, 'utf8');
 
 function escapeHtml(str) {
-  return (str || '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  return String(str || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
 function renderProperty(prop) {
